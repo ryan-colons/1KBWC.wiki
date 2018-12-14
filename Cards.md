@@ -30,4 +30,6 @@ We can think of three major types of card. This is already cutting down the poss
 * **On-going Effects**: cards that apply effects which persist
   * probably all face-up cards use this, but also discard-on-play cards that change up the rules permanently (e.g. *From now on, all red cards are worth double points*)
   * possible implementation: keep a list of modifiers, and check them when anything happens in case they are applicable. Different kinds of modifiers could be kept in different buckets, to ease search for relevance.
-  
+* **Event Listeners**
+  * sometimes you want an effect with something like _Whenever you draw a card..._
+  * this could be implemented as a straightforward effect. The effect adds a listener to a global collection of listeners, each with a trigger and set of effects (and maybe some other fields, like when to remove it).
