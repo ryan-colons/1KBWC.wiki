@@ -31,3 +31,4 @@ Key points:
   * It would be really nice if the record also somehow indicated the targets, effects, modifiers etc when the card was played (like Hearthstone does, kind of)
 * An options button should sit at the top-right or bottom-right of the screen, and should look like a gear or something. It's good to follow conventions.
 
+[[images/table-layout-draft.png|Table Layout Draft]]
