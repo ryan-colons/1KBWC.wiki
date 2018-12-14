@@ -11,7 +11,7 @@ This variant has the following features:
 * Between games, players can create any new cards they want. Cards are assembled into decks, which are used in play.
 
 ## Design Docs
-* Game UI
+* [Game UI](https://github.com/rycoll/1KBWC/wiki/Game-UI)
 * Card Creation UI
 * Game Engine (for running each game of 1KBWC)
-* Card Engine (for creating, storing, and executing cards)
+* [Card Engine](https://github.com/rycoll/1KBWC/wiki/Cards) (for creating, storing, and executing cards)
