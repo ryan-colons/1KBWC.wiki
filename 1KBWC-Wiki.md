@@ -12,6 +12,6 @@ This variant has the following features:
 
 ## Design Docs
 * [Game UI](https://github.com/rycoll/1KBWC/wiki/Game-UI)
-* Card Creation UI
+* [Card Creation UI](https://github.com/rycoll/1KBWC/wiki/Card-Creation-UI)
 * Game Engine (for running each game of 1KBWC)
 * [Card Engine](https://github.com/rycoll/1KBWC/wiki/Cards) (for creating, storing, and executing cards)
