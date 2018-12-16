@@ -1,6 +1,6 @@
 # Cards
 
-Each card has a set of Effects. Effects are executable actions. Ultimately, when a card is played, a set of associated code blocks need to be run.
+Each card has a set of [Effects](https://github.com/rycoll/1KBWC/wiki/Card-Effects). Effects are executable actions. Ultimately, when a card is played, a set of associated code blocks need to be run.
 
 ### Three Major Types of Card
 We can think of three major types of card. This is already cutting down the possibility space a bit for card creation, but we have to start somewhere! I don't think these basic assumptions remove too much fun.
