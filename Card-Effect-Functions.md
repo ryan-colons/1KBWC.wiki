@@ -4,7 +4,7 @@ Ultimately, card effects need to be built from a set of primitive [commands](htt
 
 > NOTE: Some things just aren't going to be supported. It will always be possible to think of something that is completely outside the possible verbs, and it usually won't be worth rewriting the game code for *one* new verb.
 
-This page concerns the player-facing, semantic aspects of card effects. These effects might be composed of smaller, reusable functions on the backend. These effects are primitive in the sense that they are the small "Effect" units that are presented to the player. Implementation notes are discussed [here](https://github.com/rycoll/1KBWC/wiki/Card-Effects).
+This page concerns the player-facing, semantic aspects of card effects. While they might be composed of smaller, reusable functions on the backend, these effects are primitive in the sense that they are the smallest "Effect" units that are presented to the player. Implementation notes are discussed [here](https://github.com/rycoll/1KBWC/wiki/Card-Effects).
 
 ## Basic Effects
 
