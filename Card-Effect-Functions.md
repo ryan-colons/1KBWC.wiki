@@ -15,7 +15,7 @@ This page concerns the player-facing, semantic aspects of card effects. These ef
   * Increment / Set draw per turn
   * Set "personal" variables (e.g. _Target player is now "sticky"_)
   * Add "personal" event listeners (e.g. _At the start of your next turn..._)
-* **Applied To Cards
+* **Applied To Cards**
   * Discard
   * Destroy
   * Put in a player's hand
@@ -34,4 +34,14 @@ This page concerns the player-facing, semantic aspects of card effects. These ef
   * Set the turn order (clock-wise vs counter-clockwise)
   * Set who's turn it is
 * **Out of Engine**
+  * Bring up a dialog box with instructions/questions, and a type-checked return field.
+  * This box could appear for the current player, or any selection of players.
+  * It would (maybe) be nice to support OOE listeners/triggers. This would presumably be achieved by giving players a button they could press whenever the OOE thing happened. (e.g. _Whenever a player coughs, they lose 5pts_)
+* **Utility**
+  * Roll an N-sided dice and return the result
+  * Select a random card from the deck
+  * Duplicate a card, and put the copy somewhere.
+  * Effects like this use the strengths of computers!
+* **Aesthetic Effects**
+  * This is less important than anything else, but it would be cool to be able to set decorations, animations, and visual effects for cards.
 
