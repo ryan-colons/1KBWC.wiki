@@ -1,4 +1,4 @@
-# Card Effects
+# Card Effect Definition
 
 What is the process for defining a new card effect?
 
