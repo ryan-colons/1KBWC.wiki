@@ -33,3 +33,21 @@ Each card has an ordered list of effects. Effects are objects with fields for sp
 
 **NOTE: Basically all fields need to be able to read the current game state, as an alternative to simply having a set number.**
 
+### Querying Game State
+
+Send a QueryRequest object to the GameController, which handles it and sends back a QueryResult object.
+
+#### Query Request
+* Query_Target: tells the GameController where to look
+  * _Deck Size_: (int) the size of the deck
+  * _Deck Cards_: (list) all cards in deck
+  * _Discard Size_: (int) the size of the discard pile
+  * _Discard Cards_: (list) all cards in the discard
+  * _Table Size_: (int) number of cards on the table
+  * _Table Cards_: (list) all cards on table
+  * _Player Name_: (string) name of a player
+  * _Player Hand_: (list) all cards in a player's hand
+  * _Player Points_: (int) a player's score
+  * _Player Max Hand_: (int) a player's max hand size
+  * _Player Draw Size_: (int) the number of cards a player draws each turn
+  * 
