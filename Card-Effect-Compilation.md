@@ -27,6 +27,9 @@ Each card has an ordered list of effects. Effects are objects with fields for sp
     * _Add global modifier_: structure for modifiers needs to be decided before this can be designed/implemented
   * Has a field determining where this card goes once it is played: discard, destroyed, to player hand, table...
   * There might need to be subtypes of effect, e.g. for persistent vs discarded vs face down cards
+    * Discarded: one set of effects is executed, then the card is discarded
+    * Face Up: an "on-play" set of effects is executed, then a "persistent" set of effects is set up
+    * Face Down: a trigger condition (listener) is associated with a set of effects
 
 **NOTE: Basically all fields need to be able to read the current game state, as an alternative to simply having a set number.**
 
