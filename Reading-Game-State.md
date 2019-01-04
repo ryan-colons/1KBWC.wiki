@@ -3,7 +3,8 @@
 Send a QueryRequest object to the GameController, which handles it and sends back a QueryResult object.
 
 ## Query Request
-* **Query**: abstract class with a "Run" method implementation. This method returns a QueryResult, which contains an object representing the requested information. 
+* **Query**: abstract class with a "Run" method implementation. This method returns a QueryResult, which contains an object representing the requested information.
+
 |Query              |type |description          |requirements|
 |-------------------|-----|---------------------|------------|
 |_Flag_             |object| a global flag/counter value|Key target ref|
