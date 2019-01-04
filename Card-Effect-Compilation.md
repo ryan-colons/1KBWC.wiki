@@ -6,29 +6,29 @@ How to turn a played card into an ordered series of executable commands. This ne
 
 This informs data structures for card effects and the shape of effect handling code.
 
-### What does an effect look like?
+## What does an effect look like?
 Each card has an ordered list of effects. Effects are objects with fields for specifying how they should be compiled and executed. There are two basic types:
-* **Control**: store the 'controlled' effect object, and information for 'controlling' it
-  * Loops: how to determine how many times the effect is run.
-    * e.g. specify a collection of game items to iterate over (e.g. for each player, for all red cards)
-  * Conditions: how to determine whether the effect is run
-    * e.g. specify part of the game state to read and compare against a value (or another part of game state to read)
-  * Choose X
-    * e.g. specify a collection of game items, the number, and the player. That player chooses that number of items from the collection. Return the chosen set.
-* **Effect**: run the actual effect
-  * Has an input parameter, to receive information from control blocks and preceding effects where relevant.
-  * Comes in a variety of different subtypes, with different fields for determining what to do:
-    * _Change num_: specify the new number and (somehow) the value to change
-    * _Set key_: specify a key-value pair to set (globally usually, maybe elsewhere sometimes??)
-    * _Move card_: specify reference to Card object, and destination to move it to (e.g. discard, owning players hand)
-    * _Choice_: specify set of items, or set of values, for player to choose from (and return the chosen set to use in the input of another effect)
-    * _Alter card_: specify reference to Card object, and tag/keyword to add/remove
-    * _Add global listener_: structure for event listeners needs to be decided before this can be designed/implemented
-    * _Add global modifier_: structure for modifiers needs to be decided before this can be designed/implemented
-  * Has a field determining where this card goes once it is played: discard, destroyed, to player hand, table...
-  * There might need to be subtypes of effect, e.g. for persistent vs discarded vs face down cards
-    * Discarded: one set of effects is executed, then the card is discarded
-    * Face Up: an "on-play" set of effects is executed, then a "persistent" set of effects is set up
-    * Face Down: a trigger condition (listener) is associated with a set of effects
 
-**NOTE: Basically all fields need to be able to read the current game state, as an alternative to simply having a set number.**
+### Control
+* Control effects are classes with an abstract method implementation _Compile()_, and a list of effects. The _Compile()_ method returns a new list of effects, having been "controlled" in some way.
+* Loops: how to determine how many times the effects are run.
+  * specify a collection of game items to iterate over (e.g. for each player, for all red cards). For each element in the collection, _Compile()_ duplicates the entire list of effects with that element passed in as input.
+  * specify a number of times to run all the effects in the list. For example, if there are 2 effects and you ask _Compile()_ to do 3 loops, you end up with 6 effects (the 2 effects in order, repeated 3 times).
+* Conditions: how to determine whether the effects are run
+  * e.g. specify part of the game state to read and compare against a value (or another part of game state to read)
+  * use Condition and RunTimeValue classes for this
+* Choose X Effects
+  * e.g. specify a collection of effects, the number, and the player. That player chooses that number of effects from the collection. Only those effects are returned.
+* Choose X Items as Input
+  * e.g. specify a collection of game items, the number, and the player. That player chooses that number of items from the collection. Add those items as parameters to each effect in the effects list.
+  * instead of game items (like cards or players), it could be a set/range of values (e.g. choose a number 1-10).
+
+### Effect
+* "Regular Effects" are classes with an abstract method implementation _Run()_, which runs code corresponding with the desired [effects](https://github.com/rycoll/1KBWC/wiki/Card-Effect-Verbs).
+* Each effect class can have its own constructor, fields and helper methods, depending on what it needs to _Run()_.
+  * For example, the effect SET_PLAYER_POINTS has fields for the player to effect and the number of points. These need to be set before _Run()_ can be called.
+* For now, all cards are discarded after being played. This will need to change later.
+  * Cards will need some sort of field or method implementation for determining what happens to them after play (e.g. discard vs table vs face-down table vs destroy vs back to hand...)
+  * There will need to be code for dealing with persistent effects, modifiers, and triggered effects.
+
+**NOTE: Basically all fields need to be able to read the current game state, as an alternative to simply having a set number. For this reason, the RunTimeValue class is used for every field in an effect class. At the moment, this necessitates a lot of casting and (therefore) error checking, which will need to be streamlined somehow. **
