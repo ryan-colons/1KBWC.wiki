@@ -31,4 +31,4 @@ Each card has an ordered list of effects. Effects are objects with fields for sp
   * Cards will need some sort of field or method implementation for determining what happens to them after play (e.g. discard vs table vs face-down table vs destroy vs back to hand...)
   * There will need to be code for dealing with persistent effects, modifiers, and triggered effects.
 
-**NOTE: Basically all fields need to be able to read the current game state, as an alternative to simply having a set number. For this reason, the RunTimeValue class is used for every field in an effect class. At the moment, this necessitates a lot of casting and (therefore) error checking, which will need to be streamlined somehow. **
+> **NOTE:** Basically all fields need to be able to read the current game state, as an alternative to simply having a set number. For this reason, the RunTimeValue class is used for every field in an effect class. At the moment, this necessitates a lot of casting and (therefore) error checking, which will need to be streamlined somehow.
