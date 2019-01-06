@@ -32,3 +32,27 @@ Each card has an ordered list of effects. Effects are objects with fields for sp
   * There will need to be code for dealing with persistent effects, modifiers, and triggered effects.
 
 > **NOTE:** Basically all fields need to be able to read the current game state, as an alternative to simply having a set number. For this reason, the RunTimeValue class is used for every field in an effect class. At the moment, this necessitates a lot of casting and (therefore) error checking, which will need to be streamlined somehow.
+
+| Effect Name        | Description                        | Required fields              |
+|--------------------|------------------------------------|------------------------------|
+|Add to Hand         | Adds a card to a player's hand     | Player, Card                 |
+|Set Points          | Set a player's score               | Player, Int                  |
+|Set Max Hand Size   | Set a player's max hand size       | Player, Int                  |
+|Set Draw Size       | Set a player's draw per turn       | Player, Int                  |
+|Set Win Condition   | Set a player's win condition       | Player, Condition            |
+|Send To Hand        | Put a card in a player's hand      | Card or PlayedCard, Player   |
+|Discard             | Put card in discard                | Card or PlayedCard           |
+|Destroy             | Destroy a card                     | Card or PlayedCard           |
+|Change Owner        | Give a played card to a player     | PlayedCard, Player           |
+|Duplicate           | Duplicate a card                   | PlayedCard or Card (implementation varies, may need to be split among more effects) |
+|Deck                | Put a card in deck                 | Card or PlayedCard, TOP/BOTTOM/RAND enum for deck location |
+|Add Tag             | Add tag to a card                  | String, card                 |
+|Set Flag            | Set global flag                    | String                       |
+|Set Counter         | Set global counter                 | String, Int                  |
+|Set Var             | Set global variable                | String, String               |
+|Toggle Turn Order   | Reverse turn order                 |                              |
+|Set Player Turn     | Make it a player's turn            | Player                       |
+|Add Listener        | Add a global listener              | Listener                     |
+|Roll Dice           | Roll a XdY and return result       | Int, Int                     |
+|Shuffle Deck        | Shuffle deck                       |                              |
+|OOE                 | Out of engine                      | String (message), Type (return type) |
