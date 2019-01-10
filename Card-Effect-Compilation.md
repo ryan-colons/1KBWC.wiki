@@ -12,7 +12,7 @@ Each card has an ordered list of effects. Effects are objects with fields for sp
 ### Control
 * Control effects are classes with an abstract method implementation _Compile()_, and a list of effects. The _Compile()_ method returns a new list of effects, having been "controlled" in some way.
 * Loops: how to determine how many times the effects are run.
-  * specify a collection of game items to iterate over (e.g. for each player, for all red cards). For each element in the collection, _Compile()_ duplicates the entire list of effects with that element passed in as input.
+  * specify a collection of game items to iterate over (e.g. for each player, for all red cards). For each element in the collection, _Compile()_ duplicates the entire list of effects with that element passed in as [input](#input).
   * specify a number of times to run all the effects in the list. For example, if there are 2 effects and you ask _Compile()_ to do 3 loops, you end up with 6 effects (the 2 effects in order, repeated 3 times).
 * Conditions: how to determine whether the effects are run
   * e.g. specify part of the game state to read and compare against a value (or another part of game state to read)
@@ -56,3 +56,9 @@ Each card has an ordered list of effects. Effects are objects with fields for sp
 |Roll Dice           | Roll a XdY and return result       | Int, Int                     |
 |Shuffle Deck        | Shuffle deck                       |                              |
 |OOE                 | Out of engine                      | String (message), Type (return type) |
+
+## Input
+
+CardEffects can override a virtual method _HandleInput()_. This takes in a single object. The method should try, on a case-by-case basis, to use the object to overwrite one of the fields it uses to _Run()_. This involves a lot of casting and type checking. Every CardEffect can set an _IgnoreInput_ flag, which causes HandleInput() to do nothing (although this check must be implemented in _HandleInput()_ everytime).
+
+There are probably some improvements that could be made here. There may be edge cases that this fails to provide for, but none have been recognised yet.
