@@ -1,5 +1,7 @@
 # 1KBWC
 
+> Caution: Large sections of this wiki may be out-of-date at any time!
+
 This is a project to build an engine for playing a specific variant of **1000 Blank White Cards**. The variant focuses more on game mechanics than most 1KBWC games, which are usually more free-form joke-telling experiences.
 
 This variant has the following features:
