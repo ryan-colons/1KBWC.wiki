@@ -1,5 +1,7 @@
 # Card Creation UI
 
+## Front-end Design
+
 The card creation interface will have to be quite complicated. In particular, it may require a lot of shifting between different views and screens.
 
 Key points from Steve Krug's _Don't Make Me Think_:
@@ -16,3 +18,18 @@ Key points from Steve Krug's _Don't Make Me Think_:
   * save time for people when possible (with autofilling, default values, autosaving and remembering...)
   * multiple ways to do things - don't force the users to format themselves strictly
   * make it easy to identify errors and recover from them
+
+## Back-end Design
+
+Somehow, the engine needs to translate player input into CardEffect objects. For convenience, and to reduce coupling, it would also be good if there was a way to translate CardEffects into UI options to present to the player.
+
+#### EffectData Class
+* Name of effect
+* Description of effect
+* List of fields (enums for the different types of input that could be needed: Number, Condition, Player, List, Card, String)
+* Does this take sub-effects? (i.e. is one of this CardEffect's fields a List<CardEffect>?)
+
+Every CardEffect has a static `GetEffectData()` method. When putting the Card Creation UI, call all of these methods and add the EffectData to a list. This allows players to select which kind of effects they want, and the UI can present the appropriate information and input fields.
+
+We still need to translate back from player input to CardEffects.
+* Sometimes, this is as simple as calling `handleInput()` with the input options as parameters.
