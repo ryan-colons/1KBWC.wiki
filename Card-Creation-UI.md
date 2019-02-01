@@ -32,4 +32,12 @@ Somehow, the engine needs to translate player input into CardEffect objects. For
 Every CardEffect has a static `GetEffectData()` method. When putting the Card Creation UI, call all of these methods and add the EffectData to a list. This allows players to select which kind of effects they want, and the UI can present the appropriate information and input fields.
 
 We still need to translate back from player input to CardEffects.
-* Sometimes, this is as simple as calling `handleInput()` with the input options as parameters.
+* Simple case: a value is selected (an object or a query to run)
+  * use the selected value as a parameter for the `handleInput` method of the corresponding CardEffect
+* Targeting case: the player of the card gets to choose a value from a set
+  * wrap the main effect in a RE_Choice effect, by calling the `handleInput` method of RE_Choice with the main effect as a parameter
+  * use the selected value list as a paramter for the `handleInput` method of RE_Choice
+* Utility: setting a variable (object or query) for use by child effects
+  * when populating UI fields, check all ancestors for "set variables" (probably kept in a list)
+  * add any found variables to the UI for selection
+  * this also applies to the "current item" of a For Control effect
