@@ -11,15 +11,14 @@ Each card has an ordered list of **instructions**, represented in bytecode. Duri
 
 ## Effect Types
 
-| Effect Name        | Description                        |
+| Effect Name        | Byte structure (after HEAD)                        |
 |--------------------|------------------------------------|
-|Loop                | Do bytecode X times                | 
-| HEAD | INT (num times) | BYTES | ENDLOOP |
-|Forloop    | Iterate bytecode for each item in list | 
-|Add to Hand         | Adds a card to a player's hand     | Player (int), Card (int)                 |
-|Set Points          | Set a player's score               | Player (int), Int                  |
-|Set Max Hand Size   | Set a player's max hand size       | Player (int), Int                  |
-|Set Draw Size       | Set a player's draw per turn       | Player (int), Int                  |
+|Loop                | INT(num times), BYTES to compile, ENDLOOP |
+|Forloop    | INT (id), LIST, BYTES (chunks + placeholders), ENDLOOP | 
+|Add to Hand         |                  |
+|Set Points          | PLAYER, INT                  |
+|Set Max Hand Size   | PLAYER, INT                  |
+|Set Draw Size       | PLAYER, INT                  |
 |Set Win Condition   | Set a player's win condition       | Player (int), Condition            |
 |Send To Hand        | Put a card in a player's hand      | Card (int), Player (int)   |
 |Discard             | Put card in discard                | Card (int)          |
